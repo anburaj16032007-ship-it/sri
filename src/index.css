@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+@theme {
+  --font-heading: "Manrope", sans-serif;
+}
+
+@layer components {
+  .field-control {
+    @apply block w-full rounded-[10px] border border-slate-200 bg-white px-3 py-2.5 text-[12px] leading-5 text-slate-700 outline-none transition placeholder:text-slate-300 focus:border-blue-400 focus:ring-4 focus:ring-blue-50;
+  }
+  .panel-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_2px_9px_rgba(27,44,74,.025)] sm:p-5;
+  }
+  .task-card {
+    @apply rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 sm:p-4;
+  }
+  .stat-card {
+    @apply rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_2px_9px_rgba(27,44,74,.025)] sm:p-4;
+  }
+  .report-paper {
+    @apply overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_36px_rgba(27,44,74,.07)];
+  }
+  .report-topline {
+    @apply h-1 w-full bg-gradient-to-r from-blue-600 via-blue-500 to-sky-300;
+  }
+  .report-section {
+    @apply mb-5 border-b border-slate-100 pb-4;
+  }
+  .report-task {
+    @apply flex items-start gap-2.5;
+  }
+  .report-bullet {
+    @apply mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full;
+  }
+  .preview-empty {
+    @apply text-[10px] italic text-slate-300;
+  }
+  .action-button {
+    @apply flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2.5 text-[11px] font-semibold text-slate-600 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700;
+  }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  main > div:first-child, main > div:nth-child(2) { display: none !important; }
+  .report-paper { box-shadow: none !important; border: 0 !important; }
+  .report-paper > div:last-child { padding: 0 !important; }
+}
